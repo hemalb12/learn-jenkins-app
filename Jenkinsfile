@@ -23,7 +23,7 @@ pipeline {
 
         stage('Test') {
             steps {
-                sh 'touch "build/index.html"'
+                sh 'cat "build/index.html"'
                 }
             }
         }
