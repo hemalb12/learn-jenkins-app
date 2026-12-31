@@ -28,7 +28,8 @@ pipeline {
                     reuseNode true
                 }
             }
-            
+            environment {
+                CI = 'true'
             }
             steps {
                 sh 'cat "build/index.html"'
