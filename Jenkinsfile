@@ -28,12 +28,12 @@ pipeline {
                     reuseNode true
                 }
             }
-            environment {
-                CI = 'true'
-            }
+            
             steps {
-                sh 'cat "build/index.html"'
-                sh 'npm test'
+                sh '''
+                    test -f "build/index.html"
+                    npm test
+                '''
             }
         }
     }
