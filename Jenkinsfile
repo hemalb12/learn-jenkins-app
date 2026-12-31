@@ -22,10 +22,19 @@ pipeline {
         }
 
         stage('Test') {
-            steps {
-                sh 'cat "build/index.html"'
+            agent {
+                docker {
+                    image 'node:18-alpine'
+                    reuseNode true
                 }
             }
+            environment {
+                CI = 'true'
+            }
+            steps {
+                sh 'cat "build/index.html"'
+                sh 'npm test'
+            }
         }
-    
+    }
 }
